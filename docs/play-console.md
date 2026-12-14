@@ -195,6 +195,7 @@ From the release manifest. Not requested: background location, battery optimisat
 - `FOREGROUND_SERVICE_CONNECTED_DEVICE`: **Continuous data transfer to an external device**.
 - `FOREGROUND_SERVICE_LOCATION`: **User-initiated location sharing** only (not Navigation, Geofencing or Other).
 - Video: one short screen recording, linked as an unlisted YouTube video: open the app, tap Start mesh, show the persistent notification with Stop, lock the phone, and show a message and the other phone's position still arriving from a second phone; then tap Stop in the notification.
+- Recorded video (14 December 2026): `assets/store/video/foreground-service-demo.mp4`, 42 seconds, release build on an Android 16 emulator, with a caption for each step. It shows the user tapping Start the mesh, the "Mesh Radar is on" notification with Stop, the app in the background, the screen off and on with the service still running, then Stop ending the service and the notification. The emulator has no second phone and no GPS fix, so it shows "0 phones nearby" and "Waiting for GPS". One link covers both permissions. Upload it to YouTube as Unlisted, not Private, so the reviewer can watch it.
 
 ## 6. In-app products (Monetize, Products)
 
