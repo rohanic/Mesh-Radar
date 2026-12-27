@@ -1,4 +1,3 @@
-import { Alert } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { availableLanguages, language } from '@/i18n/languages';
@@ -21,10 +20,9 @@ export default function SettingsScreen() {
               label={l.native}
               selected={s.language === l.code}
               onPress={() => {
-                const switching = language(s.language).rtl !== l.rtl;
-                const apply = () => s.set({ language: l.code });
-                if (switching) Alert.alert(l.native, t('settings.restartRtl'), [{ text: t('common.cancel'), style: 'cancel' }, { text: t('common.continue'), onPress: apply }]);
-                else apply();
+                // Digits follow the language unless the person chose the other kind.
+                const usual = s.numerals === language(s.language).defaultNumerals;
+                s.set({ language: l.code, numerals: usual ? l.defaultNumerals : s.numerals });
               }}
             />
           ))}

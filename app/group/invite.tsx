@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/react/shallow';
 
+import { ltr } from '@/core/engine/units';
 import { space } from '@/core/theme/tokens';
 import { useFormat } from '@/i18n/format';
 import { MeshEngine } from 'mesh-engine';
@@ -66,7 +67,7 @@ export default function Invite() {
           {code ? (
             <>
               <Text variant="findDistance" align="center" tabular accessibilityLabel={code.split('').join(' ')}>
-                {f.digits(`${code.slice(0, 3)} ${code.slice(3)}`)}
+                {ltr(f.digits(`${code.slice(0, 3)} ${code.slice(3)}`))}
               </Text>
               <Text tone="muted">{t('groups.codeBody', { code })}</Text>
             </>

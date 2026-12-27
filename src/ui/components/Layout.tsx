@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '@/core/theme/ThemeProvider';
 import { radius, space } from '@/core/theme/tokens';
-import { FLOATING_SOS_CLEARANCE, useFloatingSos } from '../floatingSos';
+import { FLOATING_SOS_CLEARANCE, useFloatingSos, useFloatingSosRoom } from '../floatingSos';
 import { Icon, type IconName } from '../icons/Icon';
 import { IconButton } from './Button';
 import { Text } from './Text';
@@ -19,8 +19,11 @@ export function Screen({ children, scroll = true, padded = true, footer, testID 
   // Screens with a footer sit above the system navigation bar (edge to edge on Android 15+).
   const { bottom } = useSafeAreaInsets();
   const sos = useFloatingSos();
+  const sosRoom = useFloatingSosRoom();
+  // Room at the end of the page: a footer already sits below it, the floating SOS button covers it.
+  const end = footer ? space.lg : sosRoom || bottom + space.xl;
   const body = scroll ? (
-    <ScrollView contentContainerStyle={{ padding: padded ? space.lg : 0, gap: space.lg, paddingBottom: 120, width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
+    <ScrollView contentContainerStyle={{ padding: padded ? space.lg : 0, gap: space.lg, paddingBottom: end, width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' }} keyboardShouldPersistTaps="handled">
       {children}
     </ScrollView>
   ) : (
@@ -121,7 +124,8 @@ export function Toggle({ label, value, onChange, hint, testID }: { label: string
   );
 }
 
-export function Field({ label, hint, ...props }: TextInputProps & { label: string; hint?: string }) {
+/** `ltr` is for phone numbers and codes, which read left to right in every language. */
+export function Field({ label, hint, ltr, ...props }: TextInputProps & { label: string; hint?: string; ltr?: boolean }) {
   const t = useTheme();
   return (
     <View style={{ gap: space.xs }}>
@@ -141,6 +145,7 @@ export function Field({ label, hint, ...props }: TextInputProps & { label: strin
           fontSize: t.size('body'),
           fontFamily: t.fonts.regular,
           textAlign: t.rtl ? 'right' : 'left',
+          ...(ltr ? { direction: 'ltr', writingDirection: 'ltr' } : {}),
         }}
         {...props}
       />
@@ -183,7 +188,7 @@ export function Notice({ text, tone = 'info', icon }: { text: string; tone?: 'in
   const color = tone === 'warning' ? t.colors.warning : tone === 'sos' ? t.colors.sos : tone === 'success' ? t.colors.success : t.colors.primary;
   return (
     <View accessibilityRole="text" style={{ flexDirection: 'row', gap: space.sm, padding: space.md, borderRadius: radius.chip, borderWidth: 1, borderColor: color, backgroundColor: tone === 'info' ? t.colors.primarySoft : t.colors.surface }}>
-      <Icon name={icon ?? (tone === 'info' ? 'info' : 'alert')} color={color} size={20} />
+      <Icon name={icon ?? (tone === 'info' ? 'info' : tone === 'success' ? 'check-circle' : 'alert')} color={color} size={20} />
       <Text variant="bodySmall" style={{ flex: 1 }}>
         {text}
       </Text>

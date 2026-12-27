@@ -3,7 +3,7 @@ import { AccessibilityInfo, useColorScheme } from 'react-native';
 
 import { fontsFor, type ScriptFonts } from '@/i18n/fonts';
 import { language } from '@/i18n/languages';
-import { useSettings } from '@/state/settings';
+import { useSettings, type LanguageCode } from '@/state/settings';
 import { ELDER_BONUS, groupColours, palettes, touch, typeScale, type Colors, type ThemeName, type TypeVariant } from './tokens';
 
 export interface Theme {
@@ -69,6 +69,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     [pref, system, elder, reduceMotion, code],
   );
   return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
+}
+
+/** Shows part of the screen in another language's fonts, before that language is chosen (A2). */
+export function ThemeLanguage({ code, children }: { code: LanguageCode; children: ReactNode }) {
+  const theme = useTheme();
+  const { script, rtl } = language(code);
+  const value = useMemo(() => ({ ...theme, fonts: fontsFor(script), rtl }), [theme, script, rtl]);
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme(): Theme {

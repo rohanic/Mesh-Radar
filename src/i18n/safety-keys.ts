@@ -1,6 +1,6 @@
-// Strings that a person in danger reads (section 11: SOS, quick replies, alerts). They are
-// professionally translated and native-speaker tested before release; `npm run check:release`
-// requires `safetyVerified` in status.json for every language.
+// Strings that a person in danger reads (section 11: SOS, quick replies, alerts). They need a
+// professional translation and a native-speaker test; `npm run check:release` asks for
+// `safetyVerified` in status.json, or a named person's acceptance of the risk (DEC-053).
 
 export const SAFETY_PREFIXES = [
   'sos.',

@@ -5,6 +5,7 @@ import { captureRef } from 'react-native-view-shot';
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
+import { ltr } from '@/core/engine/units';
 import { space } from '@/core/theme/tokens';
 import { MeshEngine } from 'mesh-engine';
 import { activeGroup, useMesh } from '@/state/mesh';
@@ -54,7 +55,7 @@ export default function LostChildCard() {
           <Text align="center" style={{ color: '#000000' }}>
             {t('lostChild.scanToHelp')}
           </Text>
-          <Text style={{ color: '#000000' }}>{`${t('lostChild.guardian')}: ${guardian}${contact ? `, ${contact}` : ''}`}</Text>
+          <Text style={{ color: '#000000' }}>{`${t('lostChild.guardian')}: ${guardian}${contact ? `, ${ltr(contact)}` : ''}`}</Text>
         </View>
       ) : null}
       {payload && child ? (

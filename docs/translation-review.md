@@ -1,6 +1,6 @@
 # Translation review notes
 
-All 7 non-English UI files (`src/i18n/locales/*.json`) are machine-drafted and unverified (DEC-004). Native speakers review them before release, safety strings first (`src/i18n/safety-keys.ts`). `npm run check:release` fails until `src/i18n/status.json` marks a language verified.
+All 7 non-English UI files (`src/i18n/locales/*.json`) are machine-drafted and unverified (DEC-004). They ship unreviewed since 2026-12-27 by Rohan's decision (DEC-053), so a native-speaker review is still needed, safety strings first (`src/i18n/safety-keys.ts`). `npm run check:release` prints a warning for each language until `src/i18n/status.json` marks it verified.
 
 Below are the drafters' open questions, by language. Strike each one when a reviewer settles it.
 

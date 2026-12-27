@@ -23,8 +23,8 @@ The product source of truth is [docs/PRD.md](docs/PRD.md). Every approved change
 
 All the code and content is written. The JavaScript app, the Kotlin mesh core (with its simulator) and the Worker pass their checks and tests. What is left before a Play release:
 
-1. **Production is cleared to build in English** (`npm run check:release` passes). Emergency numbers are verified against official pages (DEC-049) and seven event packs are verified, five ship as labelled drafts (DEC-051). Urdu ships in an update after Rohan reviews [docs/urdu-review.md](docs/urdu-review.md), then the other six languages after native review (DEC-050).
-2. **Open decisions:** none. DEC-027 (separation alerts are free) and DEC-029 (no flags in the language picker) are closed in [docs/decisions.md](docs/decisions.md).
+1. **Production is cleared to build in all 8 languages** (`npm run check:release` passes). Emergency numbers are verified against official pages (DEC-049) and seven event packs are verified, five ship as labelled drafts (DEC-051). The seven translations ship unreviewed by Rohan's decision (DEC-053) and still need a native-speaker review: Urdu in [docs/urdu-review.md](docs/urdu-review.md), the others in [docs/translation-review.md](docs/translation-review.md).
+2. **Open decisions:** DEC-054 (right to left without `I18nManager`, which PRD section 7 names). DEC-027 (separation alerts are free) and DEC-029 (no flags in the language picker) are closed in [docs/decisions.md](docs/decisions.md).
 3. **Record voice clips** for the 7 quick replies in each language (DEC-032).
 4. **Build on a laptop and test on phones** ([docs/build-android.md](docs/build-android.md)). The JavaScript app, the Kotlin mesh core and the Worker are checked in CI; the full Android build has not yet completed anywhere, so the first laptop build is also the first full compile of the native module.
 5. **Field tests and device lab** from PRD section 12, an external security review of the protocol ([docs/security.md](docs/security.md)), and the Play Console steps in [docs/play-checklist.md](docs/play-checklist.md).

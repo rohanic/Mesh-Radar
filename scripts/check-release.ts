@@ -38,13 +38,19 @@ for (const [code, c] of Object.entries(countries)) {
 
 // 2. Translations (section 11): safety strings professionally translated, the rest reviewed.
 // Only languages that ship (`released`) must be reviewed; the others stay hidden in release builds
-// until a native speaker checks them (DEC-050).
-const status = readJson<Record<string, { released?: boolean; verified: boolean; safetyVerified: boolean }>>('src/i18n/status.json');
+// (DEC-050). An unreviewed language ships only when a named person accepted that on a date
+// (`acceptedBy`, `acceptedOn`); it then warns on every build until someone reviews it (DEC-053).
+const status = readJson<
+  Record<string, { released?: boolean; verified: boolean; safetyVerified: boolean; acceptedBy?: string; acceptedOn?: string }>
+>('src/i18n/status.json');
 if (!status.en?.released) problems.push('translations: English must be released (src/i18n/status.json)');
 for (const [lang, s] of Object.entries(status)) {
   if (!s.released) continue;
-  if (!s.safetyVerified) problems.push(`translations: ${lang} safety strings are not verified (src/i18n/status.json)`);
-  if (!s.verified) problems.push(`translations: ${lang} is not reviewed (src/i18n/status.json)`);
+  const accepted = !!s.acceptedBy && /^\d{4}-\d{2}-\d{2}$/.test(s.acceptedOn ?? '');
+  const note = accepted ? `, accepted by ${s.acceptedBy} on ${s.acceptedOn}` : '';
+  const report = accepted ? warnings : problems;
+  if (!s.safetyVerified) report.push(`translations: ${lang} safety strings are not verified${note} (src/i18n/status.json)`);
+  if (!s.verified) report.push(`translations: ${lang} is not reviewed${note} (src/i18n/status.json)`);
 }
 
 // 3. Event packs (F1): bundled copy matches the sources; unverified packs are labelled drafts.

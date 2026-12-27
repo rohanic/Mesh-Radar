@@ -564,8 +564,7 @@
     "eastern_arabic": "٠١٢٣",
     "elder": "Kolay mod",
     "elderHint": "Daha büyük yazı ve üç büyük düğme: Aileyi bul, Yardım çağır, İyiyim.",
-    "sirenDefault": "SOS sireni varsayılan olarak açık",
-    "restartRtl": "Okuma yönünü değiştirmek için uygulama yeniden başlar."
+    "sirenDefault": "SOS sireni varsayılan olarak açık"
   },
   "privacy": {
     "title": "Gizlilik",

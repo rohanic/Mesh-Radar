@@ -18,11 +18,11 @@ export function CardEditor() {
   return (
     <View style={{ gap: space.md }}>
       {field('name', t('card.name'))}
-      {field('bloodGroup', t('card.bloodGroup'), { maxLength: 8, autoCapitalize: 'characters' })}
+      {field('bloodGroup', t('card.bloodGroup'), { maxLength: 8, autoCapitalize: 'characters', ltr: true })}
       {field('conditions', t('card.conditions'), { multiline: true, maxLength: 200 })}
       {field('medicines', t('card.medicines'), { multiline: true, maxLength: 200 })}
       {field('contactName', t('card.contactName'), { maxLength: 60 })}
-      {field('contactPhone', t('card.contactPhone'), { keyboardType: 'phone-pad', maxLength: 30 })}
+      {field('contactPhone', t('card.contactPhone'), { keyboardType: 'phone-pad', maxLength: 30, ltr: true })}
       {field('stay', t('card.stay'), { maxLength: 80 })}
       <Toggle testID="card-lockscreen" label={t('card.lockScreen')} hint={t('card.lockScreenHint')} value={onLock} onChange={(v) => set({ cardOnLockScreen: v })} />
       {onLock ? <Notice tone="warning" text={t('card.lockScreenHint')} /> : null}

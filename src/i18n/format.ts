@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 
-import { formatDistance, toNumerals, type Numerals, type Units } from '@/core/engine/units';
+import { formatDistance, ltr, toNumerals, type Numerals, type Units } from '@/core/engine/units';
 import { useSettings, type LanguageCode } from '@/state/settings';
+import { language } from './languages';
 
 function group(n: number): string {
   const s = Math.round(n).toString();
@@ -32,7 +33,10 @@ export function makeFormatter(lang: LanguageCode, units: Units, numerals: Numera
   };
   return {
     number: (n) => toNumerals(group(n), numerals, ext),
-    distance: (m) => formatDistance(m, units, numerals, ext),
+    distance: (m) => {
+      const s = formatDistance(m, units, numerals, ext);
+      return language(lang).rtl ? ltr(s) : s;
+    },
     time: dt({ hour: 'numeric', minute: '2-digit' }),
     date: dt({ day: 'numeric', month: 'short', year: 'numeric' }),
     dateTime: dt({ day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }),

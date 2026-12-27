@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { bearingDeg, compass8, distanceM } from '@/core/engine/geo';
+import { ltr } from '@/core/engine/units';
 import { useTheme } from '@/core/theme/ThemeProvider';
 import { radius, space } from '@/core/theme/tokens';
 import { useFormat } from '@/i18n/format';
@@ -61,7 +62,7 @@ function IncomingSos({ alert }: { alert: Extract<Alert, { kind: 'sos' }> }) {
         </View>
         {card.bloodGroup || card.conditions || card.medicines ? (
           <View style={{ backgroundColor: theme.colors.surface, borderRadius: radius.card, padding: space.lg, gap: space.xs }}>
-            {card.bloodGroup ? <Text>{`${t('card.bloodGroup')}: ${card.bloodGroup}`}</Text> : null}
+            {card.bloodGroup ? <Text>{`${t('card.bloodGroup')}: ${ltr(card.bloodGroup)}`}</Text> : null}
             {card.conditions ? <Text>{`${t('card.conditions')}: ${card.conditions}`}</Text> : null}
             {card.medicines ? <Text>{`${t('card.medicines')}: ${card.medicines}`}</Text> : null}
           </View>

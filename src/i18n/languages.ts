@@ -26,8 +26,8 @@ export const LANGUAGES: Language[] = [
 ];
 
 /**
- * Languages people can pick (DEC-050). Release builds offer only languages whose safety text has a
- * reviewer (`released` in status.json); development builds offer all of them for translators.
+ * Languages people can pick (DEC-050, DEC-053). Release builds offer the languages marked `released`
+ * in status.json; development builds offer all of them for translators.
  */
 export function availableLanguages(dev: boolean = __DEV__): Language[] {
   const released = status as Record<string, { released?: boolean }>;

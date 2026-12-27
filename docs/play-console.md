@@ -62,7 +62,7 @@ Ready event packs for Hajj, Umrah, Arbaeen, Raiwind Ijtema, Muharram, Kumbh and 
 
 EASY FOR EVERYONE
 - Elder mode: larger text and three big buttons, Find family, Call for help and I'm OK.
-- In English. Urdu and more languages are coming after native speakers review them.
+- In 8 languages: English, Urdu, Arabic, Hindi, Bengali, Indonesian, Malay and Turkish.
 - Light, dark and a high-contrast Sunlight theme for bright outdoor light.
 - Power modes from live radar to an ultra battery saver.
 

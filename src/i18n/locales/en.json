@@ -564,8 +564,7 @@
     "eastern_arabic": "٠١٢٣",
     "elder": "Elder mode",
     "elderHint": "Larger text and three big buttons: Find family, Call for help, I'm OK.",
-    "sirenDefault": "Siren on SOS by default",
-    "restartRtl": "The app restarts to change the reading direction."
+    "sirenDefault": "Siren on SOS by default"
   },
   "privacy": {
     "title": "Privacy",

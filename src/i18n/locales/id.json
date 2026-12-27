@@ -557,8 +557,7 @@
     "eastern_arabic": "٠١٢٣",
     "elder": "Mode lansia",
     "elderHint": "Teks lebih besar dan tiga tombol besar: Cari keluarga, Minta bantuan, Saya aman.",
-    "sirenDefault": "Sirene otomatis saat SOS",
-    "restartRtl": "Aplikasi akan dimulai ulang untuk mengubah arah baca."
+    "sirenDefault": "Sirene otomatis saat SOS"
   },
   "privacy": {
     "title": "Privasi",

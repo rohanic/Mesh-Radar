@@ -62,8 +62,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     [
       'expo-localization',
       // Languages offered to Android's per-app language setting; match `released` in
-      // src/i18n/status.json (DEC-050).
-      { supportsRTL: true, supportedLocales: ['en'] },
+      // src/i18n/status.json (DEC-050, DEC-053).
+      { supportsRTL: true, supportedLocales: ['en', 'ur', 'ar', 'hi', 'bn', 'id', 'ms', 'tr'] },
     ],
     [
       'expo-splash-screen',

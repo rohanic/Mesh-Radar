@@ -14,6 +14,15 @@ export function toNumerals(text: string, numerals: Numerals, extended = false): 
   return text.replace(/[0-9]/g, (d) => set[Number(d)]!);
 }
 
+/**
+ * Keeps codes, phone numbers, blood groups and distances in reading order inside Urdu and Arabic
+ * text. Without the left-to-right marks "B+" shows as "+B" and "123 456" as "456 123" (DEC-054).
+ */
+export function ltr(text: string): string {
+  const mark = '\u200E';
+  return text ? `${mark}${text.replace(/ /g, `${mark} ${mark}`)}${mark}` : text;
+}
+
 export interface DistanceParts {
   value: number;
   unit: 'm' | 'km' | 'ft' | 'mi';

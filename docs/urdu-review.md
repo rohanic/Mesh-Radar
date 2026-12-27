@@ -1,13 +1,13 @@
 # Urdu safety text: review
 
-These are the words a person reads in an emergency: SOS, alerts, quick replies, emergency numbers and notifications. They were machine-drafted. Before the production release, a native Urdu reader checks each line (DEC-050).
+These are the words a person reads in an emergency: SOS, alerts, quick replies, emergency numbers and notifications. They were machine-drafted, and Urdu ships unreviewed since 2026-12-27 (DEC-053), so a native Urdu reader should check each line as soon as possible.
 
 **How to review**
 
 1. Read the Urdu next to the English. Is it correct, natural and calm? Would an elder understand it at once?
 2. Write any correction in the "Fix" column, or send the line number and the better Urdu in chat.
 3. Words in `{{double braces}}` are filled in by the app (a name, a distance); keep them exactly as they are.
-4. When every line is right, say "Urdu approved". Claude then marks Urdu reviewed in `src/i18n/status.json` with your name and the date, and the production build can run.
+4. When every line is right, say "Urdu approved". Claude then marks Urdu reviewed in `src/i18n/status.json` with your name and the date, and the release check stops warning about Urdu.
 
 182 lines in 15 groups.
 

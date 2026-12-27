@@ -1,10 +1,10 @@
 {
   "en": { "released": true, "verified": true, "safetyVerified": true, "reviewer": "source", "date": null },
-  "ur": { "released": false, "verified": false, "safetyVerified": false, "reviewer": null, "date": null },
-  "ar": { "released": false, "verified": false, "safetyVerified": false, "reviewer": null, "date": null },
-  "hi": { "released": false, "verified": false, "safetyVerified": false, "reviewer": null, "date": null },
-  "bn": { "released": false, "verified": false, "safetyVerified": false, "reviewer": null, "date": null },
-  "id": { "released": false, "verified": false, "safetyVerified": false, "reviewer": null, "date": null },
-  "ms": { "released": false, "verified": false, "safetyVerified": false, "reviewer": null, "date": null },
-  "tr": { "released": false, "verified": false, "safetyVerified": false, "reviewer": null, "date": null }
+  "ur": { "released": true, "verified": false, "safetyVerified": false, "reviewer": null, "date": null, "acceptedBy": "Rohan", "acceptedOn": "2026-12-27" },
+  "ar": { "released": true, "verified": false, "safetyVerified": false, "reviewer": null, "date": null, "acceptedBy": "Rohan", "acceptedOn": "2026-12-27" },
+  "hi": { "released": true, "verified": false, "safetyVerified": false, "reviewer": null, "date": null, "acceptedBy": "Rohan", "acceptedOn": "2026-12-27" },
+  "bn": { "released": true, "verified": false, "safetyVerified": false, "reviewer": null, "date": null, "acceptedBy": "Rohan", "acceptedOn": "2026-12-27" },
+  "id": { "released": true, "verified": false, "safetyVerified": false, "reviewer": null, "date": null, "acceptedBy": "Rohan", "acceptedOn": "2026-12-27" },
+  "ms": { "released": true, "verified": false, "safetyVerified": false, "reviewer": null, "date": null, "acceptedBy": "Rohan", "acceptedOn": "2026-12-27" },
+  "tr": { "released": true, "verified": false, "safetyVerified": false, "reviewer": null, "date": null, "acceptedBy": "Rohan", "acceptedOn": "2026-12-27" }
 }

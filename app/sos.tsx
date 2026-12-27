@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { numberLine } from '@/core/engine/numbers';
+import { ltr } from '@/core/engine/units';
 import { useTheme } from '@/core/theme/ThemeProvider';
 import { radius, space } from '@/core/theme/tokens';
 import { deviceCountry, dial, numbersFor, pick } from '@/features/numbers/numbers';
@@ -116,11 +117,11 @@ function ActiveSos({ silentDefault }: { silentDefault: boolean }) {
   const rows = (
     [
     [t('card.name'), card.name],
-    [t('card.bloodGroup'), card.bloodGroup],
+    [t('card.bloodGroup'), ltr(card.bloodGroup)],
     [t('card.conditions'), card.conditions],
     [t('card.medicines'), card.medicines],
     [t('card.contactName'), card.contactName],
-    [t('card.contactPhone'), card.contactPhone],
+    [t('card.contactPhone'), ltr(card.contactPhone)],
       [t('card.stay'), card.stay],
     ] as [string, string][]
   ).filter(([, v]) => v.trim());

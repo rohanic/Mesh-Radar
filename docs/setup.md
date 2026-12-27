@@ -111,7 +111,7 @@ npx eas-cli build --platform android --profile production
 The production profile sets `MR_RELEASE_GATE=1`, so `npm run check:release` runs in the build (DEC-040) and fails it until:
 
 - every emergency number in `config/emergency-numbers.json` is verified,
-- every language in `src/i18n/status.json` is reviewed, with safety strings verified,
+- every released language in `src/i18n/status.json` is reviewed, with safety strings verified, or a named person has accepted shipping it unreviewed (DEC-053; it still prints a warning),
 - every event pack is verified and the bundled copy is current,
 - the licence public key and Worker URL are set,
 - no decision in `decisions.md` is marked NEEDS ROHAN.

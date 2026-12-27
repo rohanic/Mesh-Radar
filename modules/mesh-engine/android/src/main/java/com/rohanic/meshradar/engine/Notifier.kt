@@ -86,12 +86,15 @@ class Notifier(private val context: Context) {
 
     private fun cardHasContent(c: Map<String, Any?>) = listOf("bloodGroup", "conditions", "medicines", "contactPhone", "stay").any { !(c[it] as? String).isNullOrBlank() }
 
+    /** Keeps "B+" and phone numbers in reading order inside Urdu and Arabic text (DEC-054). */
+    private fun ltr(text: String) = "\u200E$text\u200E"
+
     private fun cardText(c: Map<String, Any?>): String = buildList {
         (c["name"] as? String)?.takeIf { it.isNotBlank() }?.let { add(it) }
-        (c["bloodGroup"] as? String)?.takeIf { it.isNotBlank() }?.let { add(s("card.blood", "Blood group") + ": " + it) }
+        (c["bloodGroup"] as? String)?.takeIf { it.isNotBlank() }?.let { add(s("card.blood", "Blood group") + ": " + ltr(it)) }
         (c["conditions"] as? String)?.takeIf { it.isNotBlank() }?.let { add(s("card.conditions", "Conditions") + ": " + it) }
         (c["medicines"] as? String)?.takeIf { it.isNotBlank() }?.let { add(s("card.medicines", "Medicines") + ": " + it) }
-        (c["contactPhone"] as? String)?.takeIf { it.isNotBlank() }?.let { add(s("card.contact", "Contact") + ": " + ((c["contactName"] as? String).orEmpty() + " " + it).trim()) }
+        (c["contactPhone"] as? String)?.takeIf { it.isNotBlank() }?.let { add(s("card.contact", "Contact") + ": " + ((c["contactName"] as? String).orEmpty() + " " + ltr(it)).trim()) }
         (c["stay"] as? String)?.takeIf { it.isNotBlank() }?.let { add(s("card.stay", "Hotel or tent") + ": " + it) }
     }.joinToString("\n")
 
