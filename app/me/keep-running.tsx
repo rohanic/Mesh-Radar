@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { currentBrand, openAppSettings, openBatterySettings } from '@/features/oem/oem';
@@ -9,6 +10,11 @@ export default function KeepRunning() {
   const { t } = useTranslation();
   const brand = currentBrand();
   const set = useSettings((s) => s.set);
+  const done = () => {
+    set({ oemGuideSeen: true });
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  };
   return (
     <Screen>
       <Header title={t('oem.title')} />
@@ -26,7 +32,7 @@ export default function KeepRunning() {
       <Text variant="caption" tone="muted">
         {t('oem.source')}
       </Text>
-      <Button variant="ghost" label={t('common.done')} onPress={() => set({ oemGuideSeen: true })} />
+      <Button variant="ghost" label={t('common.done')} onPress={done} />
     </Screen>
   );
 }

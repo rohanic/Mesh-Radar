@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Linking, View } from 'react-native';
+import { AppState, Linking, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
@@ -24,12 +24,18 @@ export default function PermissionsStep() {
 
   useEffect(() => {
     let alive = true;
-    void (async () => {
+    const refresh = async () => {
       const granted = await Promise.all(ITEMS.map((i) => check(i.group)));
       if (alive) setState((s) => ({ ...s, ...Object.fromEntries(ITEMS.filter((_, k) => granted[k]).map((i) => [i.group, 'granted'])) }));
-    })();
+    };
+    void refresh();
+    // Look again when the person comes back from the system settings.
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void refresh();
+    });
     return () => {
       alive = false;
+      sub.remove();
     };
   }, []);
 
