@@ -14,6 +14,7 @@ import { useTheme } from '@/core/theme/ThemeProvider';
 import { space } from '@/core/theme/tokens';
 import { FindArrow, Pulse } from '@/features/find/FindArrow';
 import { requestUwb } from '@/features/permissions/permissions';
+import { useCompass } from '@/features/radar/compass';
 import { playChime } from '@/features/sound/sound';
 import { noteReviewMoment } from '@/features/store/StorePrompts';
 import { track } from '@/features/telemetry/telemetry';
@@ -51,14 +52,15 @@ export default function FindScreen() {
   const arrived = distance != null && isArrived(distance);
   const stale = member ? freshness(Math.max(member.lastHeardMs, member.position?.fixTimeMs ?? 0), now) : null;
 
-  // Full brightness for sunlight (C4) and the compass on while this screen is open.
+  useCompass();
+
+  // Full brightness for sunlight (C4) while this screen is open.
   useEffect(() => {
     let previous: number | null = null;
     void Brightness.getBrightnessAsync().then((b) => {
       previous = b;
       void Brightness.setBrightnessAsync(1);
     });
-    void MeshEngine.setHeadingActive(true);
     void MeshEngine.uwbSupported().then(setUwbSupported);
     start.current = Date.now();
     track('find_started', {});

@@ -8,9 +8,13 @@ import { MeshEngine } from 'mesh-engine';
 import { usePacks } from '@/state/packs';
 import bundled from './bundled.json';
 
+/** Checked once per run: several screens ask for the packs each time they draw (DEC-056). */
+let checked: EventPack[] | null = null;
+
 /** The 12 launch packs ship inside the app, so they work offline from the first launch (F1). */
-export function bundledPacks(): EventPack[] {
-  return (bundled as unknown[]).map((p) => EventPackSchema.parse(p));
+export function bundledPacks(): readonly EventPack[] {
+  checked ??= (bundled as unknown[]).map((p) => EventPackSchema.parse(p));
+  return checked;
 }
 
 export function packSizeKB(p: EventPack): number {

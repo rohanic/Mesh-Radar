@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { useShallow } from 'zustand/react/shallow';
 
 import { useTheme } from '@/core/theme/ThemeProvider';
 import { groupColours, radius, space } from '@/core/theme/tokens';
@@ -13,7 +14,8 @@ import { pickAvatarPhoto } from './avatarPhoto';
 export function ProfileEditor() {
   const { t } = useTranslation();
   const theme = useTheme();
-  const p = useProfile();
+  // Everything except the name, so typing does not redraw the avatars.
+  const p = useProfile(useShallow((s) => ({ avatarPreset: s.avatarPreset, avatarPhoto: s.avatarPhoto, colour: s.colour, set: s.set })));
   // Even columns at any width: 4 across on phones, 6 on tablets and unfolded foldables.
   const [width, setWidth] = useState(0);
   const cols = width >= 520 ? 6 : 4;
@@ -23,7 +25,7 @@ export function ProfileEditor() {
       <View style={{ alignItems: 'center' }}>
         <Avatar preset={p.avatarPreset} photo={p.avatarPhoto} colour={p.colour} size={112} />
       </View>
-      <Field testID="name-field" label={t('onboarding.nameLabel')} placeholder={t('onboarding.namePlaceholder')} value={p.name} maxLength={40} onChangeText={(name) => p.set({ name })} />
+      <NameField />
       <Section title={t('onboarding.pickAvatar')}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
           {Array.from({ length: AVATAR_PRESETS }, (_, i) => (
@@ -72,4 +74,11 @@ export function ProfileEditor() {
       </Text>
     </View>
   );
+}
+
+function NameField() {
+  const { t } = useTranslation();
+  const name = useProfile((s) => s.name);
+  const set = useProfile((s) => s.set);
+  return <Field testID="name-field" label={t('onboarding.nameLabel')} placeholder={t('onboarding.namePlaceholder')} value={name} maxLength={40} onChangeText={(v) => set({ name: v })} />;
 }

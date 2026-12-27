@@ -1,28 +1,27 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { ScrollView, View, useWindowDimensions } from 'react-native';
-import { router, useFocusEffect } from 'expo-router';
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useShallow } from 'zustand/react/shallow';
 
-import { shouldSuggestMeetingPoint, nearestPin } from '@/core/engine/find';
-import { floorsRelative } from '@/core/engine/floors';
-import { LIST_BY_DEFAULT_OVER, listRows } from '@/core/engine/list';
+import { shouldSuggestMeetingPoint } from '@/core/engine/find';
+import { LIST_BY_DEFAULT_OVER } from '@/core/engine/list';
 import { quickReply, type QuickReply } from '@/core/engine/quickReplies';
 import { useTheme } from '@/core/theme/ThemeProvider';
 import { space } from '@/core/theme/tokens';
 import { errorKey } from '@/features/engine/boot';
 import { startMesh } from '@/features/permissions/permissions';
-import { RadarCanvas } from '@/features/radar/RadarCanvas';
+import { useCompass } from '@/features/radar/compass';
+import { LiveList, LiveRadar, MeetingPointHint } from '@/features/radar/RadarLive';
 import { useRadarData } from '@/features/radar/useRadar';
-import { useFormat } from '@/i18n/format';
 import { MeshEngine } from 'mesh-engine';
 import { useMesh } from '@/state/mesh';
 import { useProfile } from '@/state/profile';
 import { useSettings } from '@/state/settings';
 import { recordCheckin } from '@/state/social';
 import { cardFilled } from '@/core/engine/safetyScore';
-import { Avatar, GroupShapeGlyph } from '@/ui/components/Avatar';
+import { GroupShapeGlyph } from '@/ui/components/Avatar';
 import { Button, Card, Chip, ListRow, Notice, Row, Text } from '@/ui/components';
 import { MeshPill } from '@/ui/components/MeshPill';
 import { QuickReplyTray } from '@/ui/components/QuickReplyTray';
@@ -31,14 +30,13 @@ import { useNow } from '@/ui/useNow';
 export default function RadarTab() {
   const { t } = useTranslation();
   const theme = useTheme();
-  const f = useFormat();
   const { width } = useWindowDimensions();
   const engine = useMesh((s) => s.engine);
   const health = useMesh((s) => s.health);
-  const own = useMesh((s) => s.own);
-  const heading = useMesh((s) => s.heading);
-  const headingAccuracy = useMesh((s) => s.headingAccuracy);
-  const myPressure = useMesh((s) => s.pressurePa);
+  // Yes or no only: the live position and compass are read inside RadarLive (DEC-056).
+  const hasFix = useMesh((s) => !!s.own);
+  const hasCompass = useMesh((s) => s.heading != null);
+  const poorCompass = useMesh((s) => s.headingAccuracy <= 1);
   const groups = useMesh(useShallow((s) => s.groups.filter((g) => !g.archived)));
   const { group, members, pins, crumbs } = useRadarData();
   const view = useSettings((s) => s.radarView);
@@ -47,12 +45,7 @@ export default function RadarTab() {
   const lastNudgeDay = useSettings((s) => s.lastNudgeDay);
   const [status, setStatus] = useState<string | null>(null);
 
-  useFocusEffect(
-    useCallback(() => {
-      void MeshEngine.setHeadingActive(true);
-      return () => void MeshEngine.setHeadingActive(false);
-    }, []),
-  );
+  useCompass();
 
   const running = !!engine?.running;
   const radios = engine?.radios;
@@ -62,10 +55,9 @@ export default function RadarTab() {
   const today = new Date().toISOString().slice(0, 10);
   const nudge = !cardFilled(card) && lastNudgeDay !== today;
 
-  // Flow 2, step 5: someone unreachable for 15 minutes; suggest the nearest meeting point.
+  // Flow 2, step 5: someone unreachable for 15 minutes.
   const now = useNow();
   const lostMember = members.find((m) => shouldSuggestMeetingPoint(m.lastMs, now));
-  const pin = own && lostMember ? nearestPin(own, pins) : null;
 
   const sendQuick = async (q: QuickReply) => {
     if (!group) return;
@@ -157,53 +149,15 @@ export default function RadarTab() {
             </Row>
             {!showList ? (
               <View style={{ alignItems: 'center', gap: space.sm }}>
-                {own ? (
-                  <RadarCanvas
-                    own={own}
-                    heading={heading}
-                    members={members}
-                    pins={pins}
-                    crumbs={crumbs}
-                    size={size}
-                    sweep={health?.powerMode !== 'ultra_saver'}
-                    onSelect={(id) => router.push({ pathname: '/member', params: { group: group.id, member: id } })}
-                  />
-                ) : (
-                  <Notice icon="locate" text={t('radar.noFix')} />
-                )}
-                {heading == null ? <Text variant="caption" tone="muted">{t('radar.noCompass')}</Text> : null}
-                {heading != null && headingAccuracy <= 1 ? <Notice tone="warning" icon="compass" text={t('radar.calibrate')} /> : null}
+                {hasFix ? <LiveRadar group={group} members={members} pins={pins} crumbs={crumbs} size={size} /> : <Notice icon="locate" text={t('radar.noFix')} />}
+                {!hasCompass ? <Text variant="caption" tone="muted">{t('radar.noCompass')}</Text> : null}
+                {hasCompass && poorCompass ? <Notice tone="warning" icon="compass" text={t('radar.calibrate')} /> : null}
               </View>
             ) : (
-              <Card>
-                {listRows(own, heading, group.members.filter((m) => !m.isSelf), now).map((row) => {
-                  const m = row.member;
-                  const floors = floorsRelative(m.position?.pressurePa, m.position?.fixTimeMs ?? 0, myPressure, now);
-                  const parts = [
-                    row.distanceM != null ? f.distance(row.distanceM) : t('member.noPosition'),
-                    row.direction ? t(`direction.${row.direction}`) : null,
-                    floors && floors.floors > 0 ? t(floors.key, { count: floors.floors }) : null,
-                    row.freshness.labelKey === 'freshness.now' ? t('freshness.now') : t(row.freshness.labelKey, { count: row.freshness.minutes }),
-                  ].filter(Boolean);
-                  return (
-                    <ListRow
-                      key={m.id}
-                      testID={`row-${m.id}`}
-                      title={m.name}
-                      subtitle={parts.join(', ')}
-                      right={<Avatar preset={m.avatarPreset} photo={m.avatarPhoto} colour={m.colour} size={40} dim={row.freshness.state === 'lost'} />}
-                      onPress={() => router.push({ pathname: '/member', params: { group: group.id, member: m.id } })}
-                    />
-                  );
-                })}
-              </Card>
+              <LiveList group={group} />
             )}
 
-            {lostMember && pin ? (
-              <Card tone="accent" onPress={() => router.push({ pathname: '/find', params: { lat: String(pin.pin.lat), lon: String(pin.pin.lon), label: pin.pin.name } })}>
-                <Text>{t('radar.suggestPin', { name: lostMember.name, pin: pin.pin.name })}</Text>
-              </Card>
-            ) : null}
+            {lostMember ? <MeetingPointHint name={lostMember.name} pins={pins} /> : null}
 
             {pins.length ? (
               <Row style={{ flexWrap: 'wrap' }}>

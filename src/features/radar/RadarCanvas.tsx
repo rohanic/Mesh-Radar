@@ -93,7 +93,8 @@ export function RadarCanvas({
   const sweepColor = theme.colors.radarSweep;
 
   return (
-    <View style={{ width: size, height: size }} accessibilityLabel={t('radar.title')}>
+    // Always left to right: a mirrored radar would point to the wrong side (section 7).
+    <View style={{ width: size, height: size, direction: 'ltr' }} accessibilityLabel={t('radar.title')}>
       <Canvas style={{ width: size, height: size }}>
         <Group transform={[{ translateX: half }, { translateY: half }]}>
           <Circle cx={0} cy={0} r={R} color={theme.colors.surface} />
@@ -128,7 +129,6 @@ export function RadarCanvas({
       {/* Avatars as native views for touch and screen readers. */}
       {view?.blips.map((b) => {
         const m = members.find((x) => x.id === b.id)!;
-        const avatar = 40;
         const label = t('radar.a11yMember', {
           name: m.name,
           distance: f.distance(b.distanceM),
@@ -136,23 +136,17 @@ export function RadarCanvas({
           freshness: b.freshness.labelKey === 'freshness.now' ? t('freshness.now') : t(b.freshness.labelKey, { count: b.freshness.minutes }),
         });
         return (
-          <Pressable
+          <Blip
             key={b.id}
-            testID={`blip-${m.id}`}
-            accessibilityRole="button"
-            accessibilityLabel={label}
-            disabled={demo || !onSelect}
-            onPress={() => onSelect?.(m.id)}
-            style={{ position: 'absolute', left: half + b.x * R - avatar / 2, top: half + b.y * R - avatar / 2, alignItems: 'center' }}>
-            <View style={m.sos ? { borderRadius: avatar, borderWidth: 3, borderColor: theme.colors.sos } : undefined}>
-              <Avatar preset={m.avatarPreset} photo={m.avatarPhoto} colour={m.colour} size={avatar} dim={b.freshness.state === 'lost'} />
-            </View>
-            <View style={{ backgroundColor: theme.colors.surface, borderRadius: 8, paddingHorizontal: 4, marginTop: 2, opacity: b.freshness.opacity }}>
-              <Text variant="caption" weight="bold" numberOfLines={1} tabular>
-                {b.beyond ? f.distance(b.distanceM) : m.name.split(' ')[0]}
-              </Text>
-            </View>
-          </Pressable>
+            member={m}
+            x={half + b.x * R}
+            y={half + b.y * R}
+            label={label}
+            caption={b.beyond ? f.distance(b.distanceM) : m.name.split(' ')[0]!}
+            lost={b.freshness.state === 'lost'}
+            opacity={b.freshness.opacity}
+            onPress={demo ? undefined : onSelect}
+          />
         );
       })}
       {view ? (
@@ -163,5 +157,30 @@ export function RadarCanvas({
         </View>
       ) : null}
     </View>
+  );
+}
+
+const AVATAR = 40;
+
+/** One person on the radar. On its own, so a turn of the phone moves it without redrawing the avatar. */
+function Blip({ member: m, x, y, label, caption, lost, opacity, onPress }: { member: RadarMember; x: number; y: number; label: string; caption: string; lost: boolean; opacity: number; onPress?: (id: string) => void }) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      testID={`blip-${m.id}`}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      disabled={!onPress}
+      onPress={() => onPress?.(m.id)}
+      style={{ position: 'absolute', left: x - AVATAR / 2, top: y - AVATAR / 2, alignItems: 'center' }}>
+      <View style={m.sos ? { borderRadius: AVATAR, borderWidth: 3, borderColor: theme.colors.sos } : undefined}>
+        <Avatar preset={m.avatarPreset} photo={m.avatarPhoto} colour={m.colour} size={AVATAR} dim={lost} />
+      </View>
+      <View style={{ backgroundColor: theme.colors.surface, borderRadius: 8, paddingHorizontal: 4, marginTop: 2, opacity }}>
+        <Text variant="caption" weight="bold" numberOfLines={1} tabular>
+          {caption}
+        </Text>
+      </View>
+    </Pressable>
   );
 }
